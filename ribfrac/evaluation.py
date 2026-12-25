@@ -231,7 +231,9 @@ def evaluate_single_prediction(gt_label, pred_label, gt_info, pred_info):
         "The prediction and ground-truth have different shapes. gt:"\
         f" {gt_label.shape} and pred: {pred_label.shape}."
 
-    num_gt = gt_label.max()
+    # Modified in this fork: convert to int, because summing uint8 counts
+    # wraps around after 255 in NumPy 2 and gives a wrong recall.
+    num_gt = int(gt_label.max())
     num_pred = pred_label.max()
 
     # if the prediction is empty, return empty pred_metrics
